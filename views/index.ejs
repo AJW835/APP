@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PERIPHERAL FINDER | 실사용자 중심 주변기기 플랫폼</title>
+  <link rel="stylesheet" href="/partials/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#" onclick="switchPage('home'); return false;">
+        <span class="brand-mark">P</span>
+        <span class="brand-name">PERIPHERAL <span>FINDER</span></span>
+      </a>
+
+      <div class="nav-links">
+        <button type="button" class="nav-tab <%= activeTab === 'home' ? 'active' : '' %>" data-target="home" onclick="switchPage('home')">메인</button>
+        <button type="button" class="nav-tab <%= activeTab === 'products' ? 'active' : '' %>" data-target="products" onclick="switchPage('products')">제품 둘러보기</button>
+        <button type="button" class="nav-tab <%= activeTab === 'reviews' ? 'active' : '' %>" data-target="reviews" onclick="switchPage('reviews')">실사용 리뷰</button>
+        <button type="button" class="nav-tab <%= activeTab === 'tips' ? 'active' : '' %>" data-target="tips" onclick="switchPage('tips')">관리 &amp; 세팅 팁</button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary" onclick="openModal('productModal')">+ 제품 &amp; 후기 등록</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 1. 메인 화면 -->
+  <div id="page-home" class="page-view <%= activeTab === 'home' ? 'active' : '' %>">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">USER EXPERIENCE DATABASE</span>
+          <h1>유명한 제품보다,<br>나에게 맞는 제품을 찾다.</h1>
+          <p>실제로 사용한 사람들의 경험을 모아 PC 주변기기의 장점과 단점, 케이블 길이·세팅 관리법까지 한눈에 살펴봅니다. 구매하기 전에 더 많은 선택지를 확인해 보세요.</p>
+          <div class="hero-buttons">
+            <button type="button" class="btn btn-primary" onclick="switchPage('products')">제품 둘러보기 ↗</button>
+            <button type="button" class="btn btn-light" onclick="switchPage('tips')">케이블·관리 팁 보기</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="device-card"><div class="mouse-shape"></div></div>
+          <div class="float-tag tag-one">REAL USER REVIEW</div>
+          <div class="float-tag tag-two">SETUP &amp; CABLE TIPS</div>
+        </div>
+      </div>
+    </section>
+
+    <main class="wrap main-body">
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Community data</div>
+            <h2>실시간 데이터베이스 등록 현황</h2>
+            <p class="section-desc">MariaDB에 저장된 주변기기 및 실사용 후기 집계입니다.</p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span>등록된 제품</span><span class="stat-icon">▣</span></div>
+            <div class="stat-value"><%= stats.productCount %></div><div class="stat-foot">DB 등록 모델 수</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>참여 사용자</span><span class="stat-icon">♙</span></div>
+            <div class="stat-value"><%= stats.userCount %></div><div class="stat-foot">누적 실사용 등록 인원</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>작성된 리뷰</span><span class="stat-icon">▤</span></div>
+            <div class="stat-value"><%= stats.reviewCount %></div><div class="stat-foot">장단점 후기 건수</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>관리 &amp; 세팅 팁</span><span class="stat-icon">◈</span></div>
+            <div class="stat-value"><%= stats.tipCount %></div><div class="stat-foot">케이블·소모품 가이드</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section quick-nav-grid">
+        <div class="quick-card">
+          <div>
+            <div class="section-kicker" style="margin-bottom:6px">PRODUCTS</div>
+            <h3>비주류·카테고리별 탐색</h3>
+            <p>국내 후기가 적은 비주류 모델부터 마우스, 키보드, 헤드셋, 이어폰, 마이크까지 용도별로 바로 확인할 수 있습니다.</p>
+          </div>
+          <div><button type="button" class="btn btn-light" onclick="switchPage('products')">제품 둘러보기 →</button></div>
+        </div>
+        <div class="quick-card">
+          <div>
+            <div class="section-kicker" style="margin-bottom:6px">REVIEWS</div>
+            <h3>광고 없는 장단점 후기</h3>
+            <p>정보가 적은 비주류·마이너 제품의 실제 사용 기간과 불편했던 점을 한곳에서 확인해 보세요.</p>
+          </div>
+          <div><button type="button" class="btn btn-light" onclick="switchPage('reviews')">실사용 리뷰 보기 →</button></div>
+        </div>
+        <div class="quick-card">
+          <div>
+            <div class="section-kicker" style="margin-bottom:6px">CARE &amp; SETUP</div>
+            <h3>선 정리 및 장비 관리 팁</h3>
+            <p>짧은 이어폰·키보드 케이블 연장법, 헤드셋 패드 관리, 마이크 거치 세팅 팁을 한눈에 정리했습니다.</p>
+          </div>
+          <div><button type="button" class="btn btn-light" onclick="switchPage('tips')">관리 팁 보러가기 →</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 2. 제품 둘러보기 탭 -->
+  <div id="page-products" class="page-view <%= activeTab === 'products' ? 'active' : '' %>">
+    <div class="wrap subpage-wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Product collection</div>
+          <h2>제품 둘러보기</h2>
+          <p class="section-desc">후기가 적은 비주류·희소 모델과 카테고리별 주변기기를 용도별로 확인하세요.</p>
+        </div>
+        <label class="searchbox"><span>⌕</span><input id="productSearch" type="search" placeholder="제품명 또는 브랜드 검색"></label>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-top-row">
+          <div class="cat-tabs" id="catTabs">
+            <button class="cat-btn active" data-cat="all">전체</button>
+            <button class="cat-btn" data-cat="마우스">마우스</button>
+            <button class="cat-btn" data-cat="키보드">키보드</button>
+            <button class="cat-btn" data-cat="헤드셋">헤드셋</button>
+            <button class="cat-btn" data-cat="이어폰">이어폰</button>
+            <button class="cat-btn" data-cat="마이크">마이크</button>
+          </div>
+
+          <label class="minor-filter-toggle">
+            <input type="checkbox" id="minorOnlyToggle">
+            비주류·희소 제품만 보기
+          </label>
+        </div>
+        <div class="sub-tabs" id="subTabs"></div>
+      </div>
+
+      <section class="minor-showcase" id="minorShowcase">
+        <div class="minor-showcase-head">
+          <div>
+            <span class="minor-pill-title">✨ 자료 적은 비주류 · 희소 주변기기</span>
+            <h3>국내 후기를 찾기 어려운 마이너 모델 모음</h3>
+            <p>사용자가 적어 구매 전 단점이나 호환성 정보를 얻기 힘들었던 제품들을 모았습니다.</p>
+          </div>
+          <span style="font-size:12px; color:var(--minor-text); font-weight:700;" id="minorCountLabel">총 <%= minorProducts.length %>개 등록됨</span>
+        </div>
+
+        <div class="minor-grid" id="minorGrid">
+          <% minorProducts.forEach(function(item) { %>
+            <article class="minor-card" data-category="<%= item.category %>" data-sub="<%= item.sub_type %>" data-name="<%= (item.brand + ' ' + item.name).toLowerCase() %>">
+              <div>
+                <div class="minor-card-top">
+                  <span class="minor-cat-tag"><%= item.category %> · <%= item.sub_type %></span>
+                  <span class="minor-user-cnt">실사용자 <%= item.user_count %>명</span>
+                </div>
+                <div class="brand-txt"><%= item.brand %></div>
+                <div class="name-txt"><%= item.name %></div>
+              </div>
+              <div class="minor-issue-note">
+                ⚠️ 주요 단점: <%= item.minor_issue || '등록된 특이 단점 정보가 아직 없습니다.' %>
+              </div>
+            </article>
+          <% }); %>
+
+          <div class="empty" id="minorEmptyState">선택한 조건에 해당하는 비주류 제품이 없습니다.</div>
+        </div>
+      </section>
+
+      <div id="allProductsSection">
+        <div class="list-sub-header">
+          <h3>전체 등록 제품 목록</h3>
+          <span id="allCountLabel">총 <%= products.length %>개 모델</span>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <%
+            var iconMap = {
+              '마우스': '🖱️',
+              '키보드': '⌨️',
+              '헤드셋': '🎧',
+              '이어폰': '🎵',
+              '마이크': '🎙️'
+            };
+          %>
+          <% products.forEach(function(item) { %>
+            <article class="product-card" data-category="<%= item.category %>" data-sub="<%= item.sub_type %>" data-minor="<%= item.is_minor === 1 ? 'true' : 'false' %>" data-name="<%= (item.brand + ' ' + item.name).toLowerCase() %>">
+              <div class="product-image">
+                <span class="product-badge"><%= item.category %></span>
+                <span class="product-sub-badge"><%= item.sub_type %></span>
+                <% if (item.is_minor === 1) { %>
+                  <span class="product-minor-badge">비주류</span>
+                <% } %>
+
+                <% if (item.image_url) { %>
+                  <img src="<%= item.image_url %>" alt="<%= item.name %>" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                  <span class="fallback-icon" style="display:none"><%= iconMap[item.category] || '📦' %></span>
+                <% } else { %>
+                  <span class="fallback-icon"><%= iconMap[item.category] || '📦' %></span>
+                <% } %>
+              </div>
+              <div class="product-info">
+                <div class="product-brand"><%= item.brand %></div>
+                <div class="product-name"><%= item.name %></div>
+                <% if (item.price) { %>
+                  <div class="product-price"><%= item.price %></div>
+                <% } %>
+                <div class="product-meta">
+                  <span>등록 사용자</span>
+                  <span class="product-count"><%= item.user_count %>명</span>
+                </div>
+              </div>
+            </article>
+          <% }); %>
+
+          <div class="empty" id="emptyState">조건에 맞는 제품이 없습니다. 다른 검색어나 카테고리를 선택해 주세요.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 실사용 리뷰 탭 -->
+  <div id="page-reviews" class="page-view <%= activeTab === 'reviews' ? 'active' : '' %>">
+    <div class="wrap subpage-wrap">
+      <section class="review-notice-box">
+        <div class="review-notice-header">
+          <h3>📢 리뷰 게시판 공지사항</h3>
+          <span style="font-size:12px; color:var(--muted);">작성 전 확인해 주세요</span>
+        </div>
+        <% notices.forEach(function(notice) { %>
+          <div class="notice-row">
+            <span class="notice-type"><%= notice.notice_type %></span>
+            <span class="notice-text"><%= notice.title %></span>
+            <time><%= String(notice.created_at).slice(0, 10) %></time>
+          </div>
+        <% }); %>
+      </section>
+
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Real user experience</div>
+          <h2>실사용 장단점 리뷰</h2>
+          <p class="section-desc">실제로 구매해 사용한 사람들의 솔직한 장점과 불편한 점을 확인하세요.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('reviewOnlyModal')">+ 기존 제품 후기 추가</button>
+      </div>
+
+      <div class="review-cards-grid">
+        <% if (reviews.length === 0) { %>
+          <div class="empty" style="display:block">아직 등록된 실사용 리뷰가 없습니다. 첫 번째 후기를 등록해 보세요!</div>
+        <% } %>
+
+        <% reviews.forEach(function(rev) { %>
+          <article class="review-detail-card">
+            <div class="review-card-top">
+              <div>
+                <span class="review-product-tag"><%= rev.category %> · <%= rev.sub_type %></span>
+                <h4><%= rev.brand %> <%= rev.product_name %></h4>
+              </div>
+              <div class="review-meta-right">
+                <span class="review-period">작성자: <%= rev.author %> · 사용 기간: <%= rev.usage_period %></span>
+                <form action="/reviews/delete/<%= rev.id %>" method="POST" onsubmit="return confirm('이 리뷰를 삭제하시겠습니까?');" style="margin:0;">
+                  <button type="submit" class="btn-danger-sm">삭제</button>
+                </form>
+              </div>
+            </div>
+            <div class="pros-cons-grid">
+              <div class="pros-box"><strong>👍 좋았던 점</strong><br><%= rev.pros %></div>
+              <div class="cons-box"><strong>⚠️ 불편했던 점</strong><br><%= rev.cons %></div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 관리 & 세팅 팁 탭 -->
+  <div id="page-tips" class="page-view <%= activeTab === 'tips' ? 'active' : '' %>">
+    <div class="wrap subpage-wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Care &amp; Setup Guide</div>
+          <h2>주변기기 관리 &amp; 세팅 팁</h2>
+          <p class="section-desc">연결만 하면 끝나는 기기와 달리, 케이블 길이나 소모품·거치 세팅이 꼭 필요한 장비들의 핵심 노하우를 모았습니다.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('tipModal')">+ 내 관리 팁 등록</button>
+      </div>
+
+      <div class="tip-summary-grid">
+        <div class="tip-summary-card">
+          <div class="tip-summary-icon">🔌</div>
+          <h4>기본 케이블 길이 함정</h4>
+          <p>유선 IEM 이어폰(1.2m)이나 커스텀 키보드는 본체가 책상 아래에 있을 경우 선이 짧아 연장 케이블이나 DAC 거치가 필수입니다.</p>
+        </div>
+        <div class="tip-summary-card">
+          <div class="tip-summary-icon">🎧</div>
+          <h4>소모품 &amp; 내구성 관리</h4>
+          <p>헤드셋 인조가죽 패드 가루 날림, 커스텀 키보드 스태빌라이저 철심 소리 등 사용하면서 생기는 문제를 미리 예방하세요.</p>
+        </div>
+        <div class="tip-summary-card">
+          <div class="tip-summary-icon">🎙️</div>
+          <h4>추가 액세서리 예산 체크</h4>
+          <p>다이나믹 마이크용 마이크 암, 무거운 케이블 정리용 번지·클립 등 본품 외에 함께 사야 편한 필수 액세서리를 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="tip-filter-row" id="tipFilterRow">
+        <button type="button" class="tip-cat-btn active" data-tipcat="all">전체 팁</button>
+        <button type="button" class="tip-cat-btn" data-tipcat="커스텀 키보드">커스텀 키보드</button>
+        <button type="button" class="tip-cat-btn" data-tipcat="이어폰">이어폰 (IEM)</button>
+        <button type="button" class="tip-cat-btn" data-tipcat="헤드셋">헤드셋</button>
+        <button type="button" class="tip-cat-btn" data-tipcat="마이크">마이크</button>
+      </div>
+
+      <div class="tip-cards-grid" id="tipGrid">
+        <% tips.forEach(function(tip) { %>
+          <article class="tip-card" data-tipcat="<%= tip.category %>">
+            <div>
+              <div class="tip-card-header">
+                <span class="tip-badge"><%= tip.badge_label %></span>
+                <span class="tip-cost-badge"><%= tip.cost_label %></span>
+              </div>
+              <h3><%= tip.title %></h3>
+              <p><%= tip.description %></p>
+            </div>
+            <ul class="tip-checklist">
+              <% tip.checklistItems.forEach(function(line) { %>
+                <li><%= line %></li>
+              <% }); %>
+            </ul>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><div class="footer-brand">PERIPHERAL FINDER</div><div style="margin-top:6px">실사용 경험을 바탕으로 더 나은 선택을 돕는 PC 주변기기 플랫폼</div></div>
+      <div>Node.js · Express · EJS · MariaDB 연동 프로젝트</div>
+    </div>
+  </footer>
+
+  <!-- 모달 1: 새 제품 + 장단점 리뷰 등록 -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <div class="modal-head"><h3>새 제품 및 실사용 후기 등록</h3><button class="close" onclick="closeModal('productModal')">×</button></div>
+      <form action="/add" method="POST">
+        <div class="field-row">
+          <div class="field">
+            <label>카테고리</label>
+            <select name="category" id="modalCatSelect" onchange="updateModalSubOptions()" required>
+              <option value="마우스">마우스</option>
+              <option value="키보드">키보드</option>
+              <option value="헤드셋">헤드셋</option>
+              <option value="이어폰">이어폰</option>
+              <option value="마이크">마이크</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>세부 용도 / 방식</label>
+            <select name="sub_type" id="modalSubSelect" required></select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label>브랜드</label><input name="brand" required placeholder="예: ENDGAME GEAR"></div>
+          <div class="field"><label>가격 (선택)</label><input name="price" placeholder="예: 119,000원"></div>
+        </div>
+
+        <div class="field"><label>제품 모델명</label><input name="name" required placeholder="예: OP1we 유무선 게이밍 마우스"></div>
+
+        <div class="field">
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" name="is_minor" value="1" id="modalMinorCheck" onchange="toggleMinorIssueInput()" style="width:auto;">
+            국내 후기가 적은 비주류·희소 제품입니다
+          </label>
+        </div>
+
+        <div class="field" id="minorIssueField" style="display:none;">
+          <label>비주류 제품 핵심 단점 한줄 요약</label>
+          <input name="minor_issue" placeholder="예: 정발 물량이 적어 A/S 대기가 길고 클릭압이 무거움">
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label>작성자 닉네임</label><input name="author" placeholder="예: 게이머123"></div>
+          <div class="field">
+            <label>사용 기간</label>
+            <select name="usage_period">
+              <option>1개월 미만</option>
+              <option>1~3개월</option>
+              <option>3~6개월</option>
+              <option>6개월~1년</option>
+              <option>1년 이상</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field"><label>👍 좋았던 점 (장점)</label><textarea name="pros" rows="2" required placeholder="실사용하면서 만족스러웠던 점"></textarea></div>
+        <div class="field"><label>⚠️ 불편했던 점 (단점)</label><textarea name="cons" rows="2" required placeholder="구매 전 꼭 알아야 할 불편한 점이나 소음, 케이블 길이 이슈"></textarea></div>
+
+        <button class="btn btn-primary" type="submit" style="width:100%; margin-top:10px;">DB에 등록하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 모달 2: 기존 제품 후기 추가 -->
+  <div class="modal-backdrop" id="reviewOnlyModal">
+    <div class="modal">
+      <div class="modal-head"><h3>기존 제품 실사용 리뷰 추가</h3><button class="close" onclick="closeModal('reviewOnlyModal')">×</button></div>
+      <form action="/reviews" method="POST">
+        <div class="field">
+          <label>제품 선택</label>
+          <select name="product_id" required>
+            <% products.forEach(function(p) { %>
+              <option value="<%= p.id %>">[<%= p.category %>] <%= p.brand %> - <%= p.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>작성자 닉네임</label><input name="author" placeholder="익명사용자"></div>
+          <div class="field">
+            <label>사용 기간</label>
+            <select name="usage_period">
+              <option>1개월 미만</option>
+              <option>1~3개월</option>
+              <option>3~6개월</option>
+              <option>6개월~1년</option>
+              <option>1년 이상</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>👍 좋았던 점 (장점)</label><textarea name="pros" rows="2" required placeholder="실제로 써보면서 좋았던 점"></textarea></div>
+        <div class="field"><label>⚠️ 불편했던 점 (단점)</label><textarea name="cons" rows="2" required placeholder="아쉬웠던 점이나 단점"></textarea></div>
+        <button class="btn btn-primary" type="submit" style="width:100%; margin-top:10px;">리뷰 등록하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 모달 3: 관리 & 세팅 팁 등록 -->
+  <div class="modal-backdrop" id="tipModal">
+    <div class="modal">
+      <div class="modal-head"><h3>관리 &amp; 세팅 팁 공유하기</h3><button class="close" onclick="closeModal('tipModal')">×</button></div>
+      <form action="/tips" method="POST">
+        <div class="field-row">
+          <div class="field">
+            <label>카테고리</label>
+            <select name="category" required>
+              <option value="커스텀 키보드">커스텀 키보드</option>
+              <option value="이어폰">이어폰 (IEM)</option>
+              <option value="헤드셋">헤드셋</option>
+              <option value="마이크">마이크</option>
+            </select>
+          </div>
+          <div class="field"><label>비용 / 난이도 표기</label><input name="cost_label" placeholder="예: 추가비용 1만 원대" required></div>
+        </div>
+        <div class="field"><label>상단 분류 배지</label><input name="badge_label" placeholder="예: 이어폰 · 케이블 연장 팁" required></div>
+        <div class="field"><label>제목</label><input name="title" placeholder="예: 1.2m 짧은 이어폰 케이블 데스크톱 연결 해결법" required></div>
+        <div class="field"><label>문제 상황 설명</label><textarea name="description" rows="2" placeholder="어떤 불편함이 생기는지 간단히 적어주세요" required></textarea></div>
+        <div class="field"><label>해결 체크리스트 (엔터로 줄바꿈하여 입력)</label><textarea name="checklist" rows="3" placeholder="해결 방법 1&#10;해결 방법 2&#10;해결 방법 3" required></textarea></div>
+        <button class="btn btn-primary" type="submit" style="width:100%; margin-top:10px;">관리 팁 등록하기</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function switchPage(pageName) {
+      document.querySelectorAll('.page-view').forEach(function(el) { el.classList.remove('active'); });
+      var targetPage = document.getElementById('page-' + pageName);
+      if (targetPage) targetPage.classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.target === pageName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    var subCategoryMap = {
+      'all': ['전체'],
+      '마우스': ['전체', '게이밍', '버티컬/인체공학', '사무용'],
+      '키보드': ['전체', '기계식', '자석축', '무접점/저소음'],
+      '헤드셋': ['전체', '게이밍', '일상용', '음감용', '작업용'],
+      '이어폰': ['전체', '게이밍', '음감용', '일상/무선'],
+      '마이크': ['전체', '게이밍/디스코드', '방송/보컬용', '회의/휴대용']
+    };
+
+    var activeCategory = 'all';
+    var activeSubCategory = '전체';
+
+    var searchInput = document.getElementById('productSearch');
+    var minorOnlyToggle = document.getElementById('minorOnlyToggle');
+    var catButtons = document.querySelectorAll('.cat-btn');
+    var subTabsContainer = document.getElementById('subTabs');
+
+    var minorCards = Array.prototype.slice.call(document.querySelectorAll('.minor-card'));
+    var minorEmptyState = document.getElementById('minorEmptyState');
+    var minorCountLabel = document.getElementById('minorCountLabel');
+
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.product-card'));
+    var emptyState = document.getElementById('emptyState');
+    var allProductsSection = document.getElementById('allProductsSection');
+
+    function renderSubTabs() {
+      var subs = subCategoryMap[activeCategory] || ['전체'];
+      subTabsContainer.innerHTML = '<span class="sub-label">용도/방식:</span>' + subs.map(function(sub) {
+        var activeClass = sub === activeSubCategory ? 'active' : '';
+        return '<button type="button" class="sub-btn ' + activeClass + '" data-sub="' + sub + '">' + sub + '</button>';
+      }).join('');
+
+      subTabsContainer.querySelectorAll('.sub-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          activeSubCategory = btn.dataset.sub;
+          renderSubTabs();
+          filterProducts();
+        });
+      });
+    }
+
+    catButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        catButtons.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        activeSubCategory = '전체';
+        renderSubTabs();
+        filterProducts();
+      });
+    });
+
+    function filterProducts() {
+      var q = searchInput.value.trim().toLowerCase();
+      var minorOnly = minorOnlyToggle.checked;
+
+      var minorVisible = 0;
+      minorCards.forEach(function(card) {
+        var matchesText = card.dataset.name.indexOf(q) !== -1;
+        var matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+        var matchesSub = activeSubCategory === '전체' || card.dataset.sub === activeSubCategory;
+        var show = matchesText && matchesCategory && matchesSub;
+        card.style.display = show ? '' : 'none';
+        if (show) minorVisible++;
+      });
+      minorEmptyState.style.display = minorVisible ? 'none' : 'block';
+      minorCountLabel.textContent = '총 ' + minorVisible + '개 표시됨';
+
+      if (minorOnly) {
+        allProductsSection.style.display = 'none';
+      } else {
+        allProductsSection.style.display = 'block';
+        var visible = 0;
+        cards.forEach(function(card) {
+          var matchesText = card.dataset.name.indexOf(q) !== -1;
+          var matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+          var matchesSub = activeSubCategory === '전체' || card.dataset.sub === activeSubCategory;
+          var show = matchesText && matchesCategory && matchesSub;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        emptyState.style.display = visible ? 'none' : 'block';
+      }
+    }
+
+    searchInput.addEventListener('input', filterProducts);
+    minorOnlyToggle.addEventListener('change', filterProducts);
+    renderSubTabs();
+
+    var tipCatButtons = document.querySelectorAll('.tip-cat-btn');
+    var tipCards = document.querySelectorAll('.tip-card');
+
+    tipCatButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        tipCatButtons.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var selectedTipCat = btn.dataset.tipcat;
+
+        tipCards.forEach(function(card) {
+          var match = selectedTipCat === 'all' || card.dataset.tipcat === selectedTipCat;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    document.querySelectorAll('.modal-backdrop').forEach(function(backdrop) {
+      backdrop.addEventListener('click', function(e) {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      });
+    });
+
+    function updateModalSubOptions() {
+      var cat = document.getElementById('modalCatSelect').value;
+      var subSelect = document.getElementById('modalSubSelect');
+      var options = (subCategoryMap[cat] || ['기타']).filter(function(s) { return s !== '전체'; });
+      subSelect.innerHTML = options.map(function(o) { return '<option value="' + o + '">' + o + '</option>'; }).join('');
+    }
+    updateModalSubOptions();
+
+    function toggleMinorIssueInput() {
+      var checked = document.getElementById('modalMinorCheck').checked;
+      document.getElementById('minorIssueField').style.display = checked ? 'grid' : 'none';
+    }
+  </script>
+</body>
+</html>
